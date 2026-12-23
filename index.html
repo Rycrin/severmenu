@@ -169,8 +169,10 @@
             align-items: center;
         }
         .avatar {
-            width: 80px;
-            height: 80px;
+            width: 110px;
+            height: 150px;
+            object-fit: cover;
+            object-position: top center;
             border-radius: 12px;
             border: 2px solid var(--gold);
             margin-bottom: 12px;
@@ -388,15 +390,15 @@
     b2.src = encodeURI('宣傳圖2.png');
     b2.onerror = function() { this.style.display = 'none'; };
 
-    const teamData = [
-        { role: "服主", name: "紅貓", mcid: "Red_Cat_QAQ", bio: "一個很歡樂很愛跟玩家互動的主播，但也有自己的情緒，討厭觀眾或玩家情緒勒索他。" },
-        { role: "副服主", name: "老林", mcid: "LZL7777", bio: "一個很寵女友跟家人的主播，也是一個性向偏男娘的人設，喜歡惡搞服主，時不時就把服主弄不開心。" },
-        { role: "副服主", name: "山竹", mcid: "zou0023", bio: "這是一位美女姊姊，情緒控制很好，但別踩她的任何底線，不然情況很恐怖，連服主都攔不住。伺服器贊助很多插件。" },
-        { role: "插件師", name: "阿凱", mcid: "Kai_16", bio: "一個很安靜的插件師，目前是基礎插件師，伺服器主架構由他設計。但因為工作時間非常忙很少能看見，有任何插件問題請找云叔會比較適合。" },
-        { role: "技術工程師", name: "云叔", mcid: "_RYC_", bio: "一個有自己情緒的工程師，雖說他的容忍量是全服最大的，但真的建議別故意搞事，因為他罷工全服會公幹你。目前伺服器主導插件設定/編寫與官網撰寫主導。" },
-        { role: "管理", name: "獨寵", mcid: "S85101685", bio: "前伺服器大金主後來加入團隊，是一個對 MMOItems 有了解的管理，伺服器贊助物品均由他設計。" },
-        { role: "建築師", name: "派小狗", mcid: "bradylu1105", bio: "未知。" },
-        { role: "建築師", name: "笨笨", mcid: "yuxen08", bio: "一個歡樂的工作者，也是一個愛玩遊戲的愛好者。" }
+     const teamData = [
+        { role: "服主", name: "紅貓", mcid: "Red_Cat_QAQ", avatar: "紅貓.png", bio: "一個很歡樂很愛跟玩家互動的主播，但也有自己的情緒，討厭觀眾或玩家情緒勒索他。" },
+        { role: "副服主", name: "老林", mcid: "LZL7777", avatar: "老林.png", bio: "一個很寵女友跟家人的主播，也是一個性向偏男娘的人設，喜歡惡搞服主，時不時就把服主弄不開心。" },
+        { role: "副服主", name: "山竹", mcid: "zou0023", avatar: "山竹.png", bio: "這是一位美女姊姊，情緒控制很好，但別踩她的任何底線，不然情況很恐怖，連服主都攔不住。伺服器贊助很多插件。" },
+        { role: "插件師", name: "阿凱", mcid: "Kai_16", avatar: "阿凱.png", bio: "一個很安靜的插件師，目前是基礎插件師，伺服器主架構由他設計。但因為工作時間非常忙很少能看見，有任何插件問題請找云叔會比較適合。" },
+        { role: "技術工程師", name: "云叔", mcid: "_RYC_", avatar: "云叔.png", bio: "一個有自己情緒的工程師，雖說他的容忍量是全服最大的，但真的建議別故意搞事，因為他罷工全服會公幹你。目前伺服器主導插件設定/編寫與官網撰寫主導。" },
+        { role: "管理", name: "獨寵", mcid: "S85101685", avatar: "獨寵.png", bio: "前伺服器大金主後來加入團隊，是一個對 MMOItems 有了解的管理，伺服器贊助物品均由他設計。" },
+        { role: "建築師", name: "派小狗", mcid: "bradylu1105", avatar: "派小狗.png", bio: "未知。" },
+        { role: "建築師", name: "笨笨", mcid: "yuxen08", avatar: "笨笨.png", bio: "一個歡樂的工作者，也是一個愛玩遊戲的愛好者。" }
     ];
 
     const grid = document.getElementById('teamGrid');
@@ -406,7 +408,8 @@
 
         const img = document.createElement('img');
         img.className = 'avatar';
-        img.src = 'https://mc-heads.net' + m.mcid + '/100';
+        img.src = encodeURI(m.avatar);
+        img.onerror = function() { this.src = 'https://mc-heads.net' + m.mcid + '/100'; };
         img.alt = m.name;
 
         const role = document.createElement('div');
