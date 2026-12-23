@@ -400,7 +400,7 @@
 
         const img = document.createElement('img');
         img.className = 'avatar';
-        img.src = encodeURI(m.avatar);
+        img.src = './' + m.avatar;
         img.onerror = function() { this.src = 'https://mc-heads.net' + m.mcid + '/100'; };
         img.alt = m.name;
 
@@ -426,6 +426,9 @@
         card.appendChild(idDiv);
         card.appendChild(bio);
         grid.appendChild(card);
+        });
+
+        
     function copyText(text, btn) {
         navigator.clipboard.writeText(text).then(() => {
             const old = btn.innerText;
