@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>紅貓多元伺服器 — 官方網站</title>
+    <style>
+        :root {
+            --bg: #121212;
+            --card: #1e1e1e;
+            --sub: #252525;
+            --text: #eaeaea;
+            --muted: #a8a8a8;
+            --accent: #ff5252;
+            --gold: #ffd54f;
+            --green: #66bb6a;
+            --blue: #29b6f6;
+            --border: #333;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+        }
+        .hero {
+            background: linear-gradient(135deg, #2d1414 0%, #161616 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 50px 20px 40px 20px;
+            text-align: center;
+        }
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .badge {
+            background: rgba(255, 213, 79, 0.15);
+            color: var(--gold);
+            border: 1px solid rgba(255, 213, 79, 0.4);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .hero h1 {
+            color: #fff;
+            font-size: 36px;
+            margin: 0 0 10px 0;
+            letter-spacing: 1px;
+        }
+        .hero p {
+            color: var(--muted);
+            font-size: 16px;
+            margin: 0 0 24px 0;
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-weight: bold;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+        .nav-btn:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+        .nav-btn.vip { border-color: var(--gold); color: var(--gold); }
+        .nav-btn.dc { background: #5865F2; border-color: #5865F2; color: #fff; }
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 25px 20px;
+        }
+        .sec-title {
+            font-size: 24px;
+            color: var(--gold);
+            border-left: 4px solid var(--accent);
+            padding-left: 12px;
+            margin: 35px 0 18px 0;
+        }
+        .story-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 26px;
+            font-size: 16px;
+            color: #e0e0e0;
+        }
+        .banner-wrap {
+            text-align: center;
+            margin: 28px 0;
+        }
+        .banner-wrap img {
+            max-width: 100%;
+            max-height: 450px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+        }
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        .rule-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        .rule-card h3 {
+            margin: 0 0 10px 0;
+            color: #ff8a80;
+            font-size: 18px;
+        }
+        .rule-card p, .rule-card ul {
+            margin: 0;
+            padding-left: 18px;
+            color: #ccc;
+            font-size: 14px;
+        }
+        .rule-card p { padding-left: 0; }
+        .rule-sub-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 16px;
+        }
+        .rule-sub-box h3 { margin: 0 0 10px 0; font-size: 18px; }
+        .punish-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .punish-item {
+            background: rgba(239, 83, 80, 0.1);
+            border: 1px solid rgba(239, 83, 80, 0.35);
+            border-radius: 8px;
+            padding: 14px;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+        .member-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px 18px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            border: 2px solid var(--gold);
+            margin-bottom: 12px;
+            background: #141414;
+        }
+        .role-tag {
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: rgba(255, 82, 82, 0.2);
+            color: #ff8a80;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .member-name { font-size: 19px; font-weight: bold; color: #fff; }
+        .member-mcid {
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            color: var(--blue);
+            margin-bottom: 10px;
+        }
+        .member-bio { font-size: 14px; color: var(--muted); margin: 0; text-align: left; width: 100%; }
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="badges">
+        <span class="badge">⚔️ 微 RPG + 養老生存</span>
+        <span class="badge">🌐 Java 版 & 基岩版互通</span>
+        <span class="badge">🎮 遊戲版本 1.21.11</span>
+    </div>
+    <h1>✦ 紅貓多元伺服器 ✦</h1>
+    <p>打造公平、友善、充滿歡笑的 Minecraft 多元生存家園</p>
+    <div class="nav-bar">
+        <a href="https://rycrin.github.io/vip/" target="_blank" class="nav-btn vip">💎 會員贊助區</a>
+        <a href="https://rycrin.github.io/commands/" target="_blank" class="nav-btn">📖 伺服器指令表</a>
+        <a href="https://discord.gg/ydKqYJY2AU" target="_blank" class="nav-btn dc">💬 加入官方 Discord</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h2 class="sec-title">1. 伺服器大綱</h2>
+    <div class="story-box">
+        <p style="margin-top:0;">歡迎來到<strong>【紅貓多元伺服器】</strong>！這是一個專為熱愛自由創造與輕鬆冒險的玩家打造的<strong>「微 RPG ＋ 養老生存」</strong>世界，無論你是使用 <strong>Java 版</strong>還是手機/平板<strong>基岩版（1.21.11）</strong>，都能隨時隨地與好友無縫連線同樂！</p>
+        <p style="margin-bottom:0;">在這裡沒有繁瑣綁手的職業限制，你可以選擇當個悠閒的建築師，在專屬領地裡蓋出夢想中的家園、養寵物、釣魚聊天；也可以換上超凡武器與夥伴組隊挑戰特色副本、蒐集寶石強化裝備。我們期待每一位加入的玩家都能帶著愉快的心情互相幫助、一起創造美好的回憶，共同打造最溫暖歡樂的紅貓大家庭！</p>
+    </div>
+
+    <div class="banner-wrap">
+        <img id="banner1" alt="伺服器宣傳圖">
+    </div>
+
+    <h2 class="sec-title">2. 伺服器規則</h2>
+    <h3 style="color: var(--accent); margin-bottom: 12px;">📌 一、遊戲規則</h3>
+    <div class="rules-grid">
+        <div class="rule-card">
+            <h3>🚫 禁止使用外掛</h3>
+            <p>禁止使用任何影響遊戲公平性的外掛（例如：透視、飛行等違規輔助工具）。</p>
+        </div>
+        <div class="rule-card">
+            <h3>🏠 禁止侵犯玩家財產</h3>
+            <p>禁止惡意破壞其他玩家的建築及財產，禁止未經同意偷取其他玩家的物資。</p>
+        </div>
+        <div class="rule-card">
+            <h3>🐛 禁止利用插件漏洞獲利</h3>
+            <p>禁止利用伺服器或插件漏洞進行非法獲利，禁止透過漏洞取得不正當物品或金錢。</p>
+        </div>
+        <div class="rule-card">
+            <h3>🛡️ 管理員權限及物品申請規範</h3>
+            <ul>
+                <li>禁止任意使喚、騷擾或無理要求管理員。</li>
+                <li>禁止未經管理員同意，越權使用創造模式。</li>
+                <li>禁止擅自使用創造權限取得任何物品並交付給玩家。</li>
+                <li>如有物品遺失，請至 Discord 的<strong>「物品遺失補償申請」</strong>頻道提出申請等待處理，請勿私下要求管理員直接給予物品。</li>
+            </ul>
+        </div>
+        <div class="rule-card">
+            <h3>⚙️ 禁止建造違規機器</h3>
+            <p>禁止建造以下可能影響伺服器運作的機器：</p>
+            <ul>
+                <li>炸樹機 / 炸石機 / 卡服機</li>
+                <li>屠龍機 / 軌道炮 / 世吞</li>
+            </ul>
+        </div>
+        <div class="rule-card">
+            <h3>🐮 動物飼養數量限制</h3>
+            <p>每個區塊（Chunk）飼養動物<strong>不得超過 20 隻</strong>。請玩家自行控制飼養數量，避免造成伺服器負擔。</p>
+        </div>
+        <div class="rule-card">
+            <h3>🤝 禁止情緒勒索</h3>
+            <p>禁止利用情緒、言語或人際關係對其他玩家施加壓力，禁止以威脅、逼迫或情緒勒索的方式要求他人配合，請尊重每位玩家的意願。</p>
+        </div>
+    </div>
+
+    <div class="rule-sub-box">
+        <h3 style="color: var(--gold);">⚠️ 二、機器使用注意事項</h3>
+        <p style="margin:0; color:#ddd;">如果建造的機器具有開關功能，<strong>玩家離開前必須確實關閉</strong>。請勿讓機器持續運作，造成伺服器負擔或影響其他玩家遊玩。</p>
+    </div>
+
+    <div class="rule-sub-box">
+        <h3 style="color: #ff8a80;">🚨 三、違規處罰制度</h3>
+        <div class="punish-grid">
+            <div class="punish-item">
+                <strong style="color:#ff8a80;">第一次違規：</strong>
+                <ul style="margin:6px 0 0 0; padding-left:18px; color:#eee; font-size:14px;">
+                    <li>刪除全身物品</li>
+                    <li>刪除指令背包內物品</li>
+                    <li>玩家金錢全部清零</li>
+                </ul>
+            </div>
+            <div class="punish-item">
+                <strong style="color:#ff5252;">第二次違規：</strong>
+                <p style="margin:6px 0 0 0; color:#eee; font-size:14px;"><strong>永久踢出伺服器</strong>（封鎖資格由管理團隊執行）。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="rule-sub-box">
+        <h3 style="color: var(--green);">📝 四、備註</h3>
+        <ul style="margin:0; padding-left:18px; color:#ddd; font-size:14px;">
+            <li>請所有玩家共同維護伺服器環境，不清楚規則時請先詢問管理團隊。</li>
+            <li>管理團隊保有違規判定及處理權。</li>
+            <li>打造公平、友善、舒適的遊戲環境！感謝所有玩家的配合與支持！</li>
+        </ul>
+    </div>
+
+    <div class="banner-wrap">
+        <img id="banner2" alt="伺服器宣傳圖2">
+    </div>
+
+    <h2 class="sec-title">3. 團隊介紹</h2>
+    <div class="team-grid" id="teamGrid"></div>
+
+</div>
+
+<footer>
+    © 紅貓多元伺服器 | 玩法：微 RPG + 養老生存 | 版本：1.21.11（Java & 基岩互通）
+</footer>
+
+<script>
+    const b1 = document.getElementById('banner1');
+    b1.src = encodeURI('宣傳圖.png');
+    b1.onerror = function() { this.style.display = 'none'; };
+
+    const b2 = document.getElementById('banner2');
+    b2.src = encodeURI('宣傳圖2.png');
+    b2.onerror = function() { this.style.display = 'none'; };
+
+    const teamData = [
+        { role: "服主", name: "紅貓", mcid: "Red_Cat_QAQ", bio: "一個很歡樂很愛跟玩家互動的主播，但也有自己的情緒，討厭觀眾或玩家情緒勒索他。" },
+        { role: "副服主", name: "老林", mcid: "LZL7777", bio: "一個很寵女友跟家人的主播，也是一個性向偏男娘的人設，喜歡惡搞服主，時不時就把服主弄不開心。" },
+        { role: "副服主", name: "山竹", mcid: "zou0023", bio: "這是一位美女姊姊，情緒控制很好，但別踩她的任何底線，不然情況很恐怖，連服主都攔不住。伺服器贊助很多插件。" },
+        { role: "插件師", name: "阿凱", mcid: "Kai_16", bio: "一個很安靜的插件師，目前是基礎插件師，伺服器主架構由他設計。但因為工作時間非常忙很少能看見，有任何插件問題請找云叔會比較適合。" },
+        { role: "技術工程師", name: "云叔", mcid: "_RYC_", bio: "一個有自己情緒的工程師，雖說他的容忍量是全服最大的，但真的建議別故意搞事，因為他罷工全服會公幹你。目前伺服器主導插件設定/編寫與官網撰寫主導。" },
+        { role: "管理", name: "獨寵", mcid: "S85101685", bio: "前伺服器大金主後來加入團隊，是一個對 MMOItems 有了解的管理，伺服器贊助物品均由他設計。" },
+        { role: "建築師", name: "派小狗", mcid: "bradylu1105", bio: "未知。" },
+        { role: "建築師", name: "笨笨", mcid: "yuxen08", bio: "一個歡樂的工作者，也是一個愛玩遊戲的愛好者。" }
+    ];
+
+    const grid = document.getElementById('teamGrid');
+    teamData.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'member-card';
+
+        const img = document.createElement('img');
+        img.className = 'avatar';
+        img.src = 'https://mc-heads.net' + m.mcid + '/100';
+        img.alt = m.name;
+
+        const role = document.createElement('div');
+        role.className = 'role-tag';
+        role.textContent = m.role;
+
+        const name = document.createElement('div');
+        name.className = 'member-name';
+        name.textContent = m.name;
+
+        const idDiv = document.createElement('div');
+        idDiv.className = 'member-mcid';
+        idDiv.textContent = 'MCID：' + m.mcid;
+
+        const bio = document.createElement('p');
+        bio.className = 'member-bio';
+        bio.textContent = m.bio;
+
+        card.appendChild(img);
+        card.appendChild(role);
+        card.appendChild(name);
+        card.appendChild(idDiv);
+        card.appendChild(bio);
+        grid.appendChild(card);
+    });
+</script>
+
+</body>
+</html>
