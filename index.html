@@ -18,16 +18,24 @@
             --border: #333;
         }
         * { box-sizing: border-box; }
-        body {
+         body {
             font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
-            background: var(--bg);
+            background-color: var(--bg);
+            background-image: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.88)), url('./背景圖.png');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             color: var(--text);
             margin: 0;
             padding: 0;
             line-height: 1.7;
         }
         .hero {
-            background: linear-gradient(135deg, #2d1414 0%, #161616 100%);
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.75)), url('./背景圖.png');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
             border-bottom: 1px solid var(--border);
             padding: 50px 20px 40px 20px;
             text-align: center;
