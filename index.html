@@ -291,9 +291,8 @@
     </div>
 
     <div class="banner-wrap">
-        <img id="banner1" alt="伺服器宣傳圖">
-    </div>
-
+    <img id="banner1" src="./宣傳圖.png" alt="伺服器宣傳圖" onerror="this.style.display='none'">
+</div>
     <h2 class="sec-title">2. 伺服器規則</h2>
     <h3 style="color: var(--accent); margin-bottom: 12px;">📌 一、遊戲規則</h3>
     <div class="rules-grid">
@@ -369,8 +368,8 @@
     </div>
 
     <div class="banner-wrap">
-        <img id="banner2" alt="伺服器宣傳圖2">
-    </div>
+    <img id="banner2" src="./宣傳圖2.png" alt="伺服器宣傳圖2" onerror="this.style.display='none'">
+</div>
 
     <h2 class="sec-title">3. 團隊介紹</h2>
     <div class="team-grid" id="teamGrid"></div>
@@ -382,13 +381,6 @@
 </footer>
 
 <script>
-    const b1 = document.getElementById('banner1');
-    b1.src = encodeURI('宣傳圖.png');
-    b1.onerror = function() { this.style.display = 'none'; };
-
-    const b2 = document.getElementById('banner2');
-    b2.src = encodeURI('宣傳圖2.png');
-    b2.onerror = function() { this.style.display = 'none'; };
 
      const teamData = [
         { role: "服主", name: "紅貓", mcid: "Red_Cat_QAQ", avatar: "紅貓.png", bio: "一個很歡樂很愛跟玩家互動的主播，但也有自己的情緒，討厭觀眾或玩家情緒勒索他。" },
